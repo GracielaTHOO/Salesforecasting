@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# Virtual environment
+.venv/
+
+# IDE
+.idea/
+*.iml
+
+# Claude Code
+.claude/
+
+# Data (too large for git — see README for how to obtain it)
+Data/
+
+# Generated outputs (reproducible from scripts, not source)
+Code/eda_output/
+Code/archive/resultats_medicam/
+Code/archive/resultats_holdout_2024/
+Code/archive/resultats_sample_sales/
