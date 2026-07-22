@@ -1,7 +1,11 @@
 # Sales forecasting
 
-Prévision de séries temporelles de ventes, exploré sur deux jeux de données :
+Prévision de séries temporelles de ventes, exploré sur trois jeux de données :
 
+- **Officines LGO** (`Code/forecast_officine/`) — prévision jour/semaine/mois par
+  produit à partir de la vraie base PostgreSQL d'une officine (données terrain, pas
+  publiques), segmentation Syntetos-Boylan + Croston/TSB/ADIDA pour l'intermittence.
+  Voir `Code/forecast_officine/README.md` pour l'usage.
 - **Medic'AM** (`Code/archive/`) — prévision des remboursements de médicaments en
   France par classe ATC2, avec `statsforecast` (SeasonalNaive vs AutoETS).
 - **M5 Forecasting** (`Code/`) — exploration et prévision des ventes journalières
@@ -12,6 +16,9 @@ Prévision de séries temporelles de ventes, exploré sur deux jeux de données 
 
 ```
 Code/
+  forecast_officine/              Prévision par officine sur base LGO réelle (voir son README)
+    run_forecast_officine.py      Script à lancer : connexion -> segmentation -> prévision -> rapport
+    resultats/<nom_de_base>/      Sorties par officine (non versionné)
   eda_m5.py                      Exploration du dataset M5 (hiérarchie, saisonnalité,
                                   intermittence, prix) -> Code/eda_output/
   backtest_annual_stores.py      Backtest annuel par magasin (SeasonalNaive vs MSTL+AutoETS)
@@ -44,10 +51,26 @@ Le dossier `Data/` n'est pas versionné (trop volumineux — ~1 Go). À reconsti
   Kaggle [M5 Forecasting - Accuracy](https://www.kaggle.com/competitions/m5-forecasting-accuracy).
 - **Medic'AM** (`Data/*.xls`) : fichiers "par type de prescripteur, série mensuelle"
   téléchargeables sur [data.ameli.fr](https://data.ameli.fr).
+- **Officines LGO** : pas un fichier, une connexion PostgreSQL — voir `.env` ci-dessous
+  et `Code/forecast_officine/README.md`.
+
+## `.env` (officines LGO uniquement, gitignoré)
+
+```
+PG_USER=...
+PG_PASSWORD=...
+PG_HOST=...
+PG_PORT=5432
+PG_DBNAME=nom_de_la_base_de_l_officine
+#DATE_FIN_OVERRIDE=AAAA-MM-JJ   # seulement si le script signale un export figé sur cette base
+```
 
 ## Usage rapide
 
 ```bash
+# Officine LGO : connexion -> segmentation -> prévision jour/semaine/mois -> rapport HTML
+python "Code/forecast_officine/run_forecast_officine.py" --backtest
+
 # Exploration M5 -> Code/eda_output/
 python Code/eda_m5.py
 

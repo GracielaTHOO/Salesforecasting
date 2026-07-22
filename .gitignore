@@ -7,6 +7,9 @@ __pycache__/
 # Virtual environment
 .venv/
 
+# Secrets
+.env
+
 # IDE
 .idea/
 *.iml
@@ -22,3 +25,4 @@ Code/eda_output/
 Code/archive/resultats_medicam/
 Code/archive/resultats_holdout_2024/
 Code/archive/resultats_sample_sales/
+Code/forecast_officine/resultats/
