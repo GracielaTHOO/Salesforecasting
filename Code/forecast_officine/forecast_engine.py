@@ -51,8 +51,7 @@ def prevoir_segment(ventes, ids, date_fin, segment):
 
     longueurs = df_dense.groupby("unique_id").size()
     volumes = df_dense.groupby("unique_id")["y"].sum()
-    # historique trop court, ou aucune demande positive (ex: lignes admin
-    # systématiquement négatives, ramenées à 0 par densifier()) -> pas de fit,
+    # historique trop court, ou aucune demande positive (ex: lignes admin systématiquement négatives, ramenées à 0 par densifier()) -> pas de fit,
     # laissé à 0 par le bucket "manquants" de prevoir_catalogue()
     ids_ok = longueurs[(longueurs >= LONGUEUR_MIN_HISTORIQUE) & (volumes > 0)].index
     df_dense = df_dense[df_dense["unique_id"].isin(ids_ok)]
@@ -71,10 +70,8 @@ def prevoir_segment(ventes, ids, date_fin, segment):
         agg = fen.groupby("unique_id")[colonnes[nom_h]].sum().rename(f"prevision_{nom_h}")
         sortie = agg.to_frame() if sortie is None else sortie.join(agg.to_frame(), how="outer")
 
-    # Garde-fou : une prévision ne devrait jamais dépasser de très loin le
-    # pire jour jamais observé pour ce produit (protège contre toute autre
-    # divergence numérique non anticipée d'un modèle, pas seulement la cause
-    # déjà corrigée dans densifier()).
+    # Garde-fou : une prévision ne devrait jamais dépasser de très loin le pire jour jamais observé pour ce produit (protège contre toute autre
+    # divergence numérique non anticipée d'un modèle, pas seulement la cause déjà corrigée dans densifier()).
     plafond_jour = df_dense.groupby("unique_id")["y"].max().reindex(sortie.index).fillna(0)
     sortie["prevision_jour"] = sortie["prevision_jour"].clip(upper=plafond_jour * 10)
     sortie["prevision_semaine"] = sortie["prevision_semaine"].clip(upper=plafond_jour * 7 * 10)

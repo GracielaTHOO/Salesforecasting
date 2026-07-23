@@ -1,19 +1,14 @@
 """
-Connecteur base de données LGO (PostgreSQL) — extrait les ventes réelles
-d'une officine et les transforme au format standard (id_serie, date, valeur,
+Connecteur base de données LGO (PostgreSQL) — extrait les ventes réelles d'une officine et les transforme au format standard (id_serie, date, valeur,
 métadonnées produit) attendu par le pipeline de prévision (voir BRIEF).
 
-Identifiants de connexion lus depuis .env (PG_USER, PG_PASSWORD, PG_HOST,
-PG_PORT, PG_DBNAME) — jamais en dur dans le code, jamais commités.
+Identifiants de connexion lus depuis .env (PG_USER, PG_PASSWORD, PG_HOST, PG_PORT, PG_DBNAME) — jamais en dur dans le code, jamais commités.
 
-Notes sur le schéma réel, valables pour toute base LGO (constatées sur la
-base d'exemple "europe", explorée le 2026-07-22 — le schéma étant identique
+Notes sur le schéma réel, valables pour toute base LGO (constatées sur la base d'exemple "europe", explorée le 2026-07-22 — le schéma étant identique
 d'une officine à l'autre, ces notes s'appliquent en principe partout) :
-- Base mono-officine : aucune table/colonne officine dans le schéma. La
-  dimension officine est la connexion elle-même (pas besoin de la gérer
+- Base mono-officine : aucune table/colonne officine dans le schéma. La dimension officine est la connexion elle-même (pas besoin de la gérer
   en SQL tant qu'on travaille base par base).
-- Identifiant produit natif : article.serial (= lignevente.serialarticle).
-  Pas de CIP13 exploitable : la table censée le fournir (remonteprixphstat,
+- Identifiant produit natif : article.serial (= lignevente.serialarticle). Pas de CIP13 exploitable : la table censée le fournir (remonteprixphstat,
   serialarticle -> cip13) est vide (0 ligne) sur cette base.
 - vente.etat='V' = ventes validées, seul filtre fiable pour la demande
   réelle (confirmé empiriquement, pas juste supposé) :
@@ -21,15 +16,11 @@ d'une officine à l'autre, ces notes s'appliquent en principe partout) :
     - 'A' : notes explicites "en attente réception", "rupture à livrer dès
       réception" -> ventes non finalisées, pas de la demande réalisée.
     - 'S' : volume négligeable (4 lignes).
-- Cas rencontré sur la base "europe" (peut ou non se reproduire ailleurs) :
-  c'était un instantané figé, pas une base vivante — vente.inserttime,
-  article.updatetime et les autres tables d'activité s'arrêtaient toutes le
-  2025-08-28/29, avec des ventes datées après cette fenêtre qui étaient des
-  artefacts du snapshot, pas de vraies ventes. Ce n'est PAS supposé être
-  vrai sur une autre base : par défaut aucune troncature n'est appliquée
+- Cas rencontré sur la base "europe" (peut ou non se reproduire ailleurs) : c'était un instantané figé, pas une base vivante — vente.inserttime,
+  article.updatetime et les autres tables d'activité s'arrêtaient toutes le 2025-08-28/29, avec des ventes datées après cette fenêtre qui étaient des
+  artefacts du snapshot, pas de vraies ventes. Ce n'est PAS supposé être vrai sur une autre base : par défaut aucune troncature n'est appliquée
   (date_fin=None -> toutes les ventes jusqu'à la plus récente en base).
-  Si une base présente le même symptôme, fixer DATE_FIN_OVERRIDE dans son
-  .env (voir plus bas) plutôt que coder une date en dur ici.
+  Si une base présente le même symptôme, fixer DATE_FIN_OVERRIDE dans son .env (voir plus bas) plutôt que coder une date en dur ici.
 
 USAGE :
     from db_connector import get_engine, extraire_ventes_quotidiennes, charger_referentiel_articles
@@ -101,15 +92,12 @@ def extraire_ventes_quotidiennes(engine, date_debut=None, date_fin=None):
 
 
 def verifier_fraicheur_donnees(ventes, seuil_fraction=0.5, marge_recente_jours=45):
-    """Détecte un export figé (cas "europe") : cherche la dernière date où le
-    volume glissant sur 30 jours est encore "normal" (>= seuil_fraction du
-    niveau médian observé sur toute l'historique). Si cette date est
-    nettement antérieure à la dernière date présente en base, alerte (sans
-    rien modifier) et suggère la date à utiliser comme DATE_FIN_OVERRIDE.
-    Une baisse progressive normale (produit en fin de vie, saisonnalité) ne
-    déclenche pas l'alerte : seule une chute nette et durable le fait.
-    A appeler après extraction, avant de faire confiance aux données
+    """Détecte un export figé (cas "europe") : cherche la dernière date où le volume glissant sur 30 jours est encore "normal" (>= seuil_fraction du
+    niveau médian observé sur toute l'historique). Si cette date est nettement antérieure à la dernière date présente en base, alerte (sans
+    rien modifier) et suggère la date à utiliser comme DATE_FIN_OVERRIDE. Une baisse progressive normale (produit en fin de vie, saisonnalité) ne
+    déclenche pas l'alerte : seule une chute nette et durable le fait. A appeler après extraction, avant de faire confiance aux données
     récentes pour la segmentation ou la prévision."""
+
     par_jour = ventes.groupby("date")["valeur"].sum()
     idx = pd.date_range(par_jour.index.min(), par_jour.index.max(), freq="D")
     par_jour = par_jour.reindex(idx, fill_value=0)

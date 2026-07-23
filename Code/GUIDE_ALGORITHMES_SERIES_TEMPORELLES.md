@@ -4,6 +4,9 @@ Ce document sert de référence pour choisir une méthode de prévision en fonct
 des caractéristiques réelles de la série (pas des préférences ou de la mode).
 Exemples concrets ancrés dans ce projet (Medic'AM et M5 Forecasting).
 
+Pour le détail mathématique (formules) de chaque méthode citée ici, voir
+`GUIDE_FORMULES_MODELES.md`.
+
 ## 1. Types de séries temporelles
 
 Avant de choisir un algorithme, il faut caractériser la série sur ces axes :
