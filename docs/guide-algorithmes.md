@@ -178,5 +178,7 @@ fuite de données garantie sur une série temporelle) :
 | Dataset | Niveau | Modèle retenu | Résultat |
 |---|---|---|---|
 | Medic'AM (ATC2 = N02) | national mensuel | AutoETS vs SeasonalNaive | AutoETS n'a **pas** battu la baseline — rester sur la baseline ou tester Croston/agrégation |
-| M5 | par magasin (10 séries, journalier) | MSTL(7, 365) vs SeasonalNaive | MSTL bat la baseline sur 10/10 magasins, WAPE ~11-13% vs ~27-33% |
-| M5 | par produit×magasin (30 490 séries) | *(pas encore fait)* | 95% des séries sont "Lumpy" → Croston/SBA/TSB ou modèle global ML à tester en priorité, pas MSTL/AutoETS directement |
+| M5 | par magasin (10 séries, journalier), horizon 1 an | MSTL(7, 365) vs SeasonalNaive 7 et 364 | WAPE moyen 11,9 % (MSTL) vs 13,6 % (SN364) vs 30,7 % (SN7) ; MSTL bat SN364 sur 19/30 folds seulement |
+| M5 | par produit×magasin (30 490 séries), horizon 28 j | LightGBM global (tweedie, features décalées de 28 j) | WAPE produit 73,6 % vs 73,9 % (moyenne 28 j, écart non significatif) ; WAPE magasin×jour 6,8 % vs 9,7 % (SN7) |
+
+Chiffres à jour : voir `results/m5/` et le README.
