@@ -5,10 +5,13 @@ name: Benchmark M5 (vraies données)
 # résultats (JSON, CSV, figures) dans results/m5/ sur la branche choisie.
 
 on:
-  # relance automatique quand la définition du benchmark change
+  # relance automatique quand le code des modèles ou le benchmark change
+  # (hors main : sur main, lancer à la main)
   push:
+    branches-ignore: [main]
     paths:
       - ".github/workflows/benchmark-m5.yml"
+      - "src/salesforecast/**"
   workflow_dispatch:
     inputs:
       commit:

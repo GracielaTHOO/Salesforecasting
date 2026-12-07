@@ -29,7 +29,7 @@ import numpy as np
 import pandas as pd
 
 from .data import STATES, M5Data
-from .features import build_price_features, build_sales_features, first_sale_day
+from .features import build_price_features, build_sales_features, first_sale_day, group_mean_feature
 from .metrics import bias, paired_bootstrap_wape, wape
 
 
@@ -95,12 +95,15 @@ def prepare(data: M5Data, cfg: GlobalModelConfig) -> Prepared:
     V, P = V[:, offset:], P[:, offset:]
 
     feats = build_sales_features(V, cfg.gap)
+    meta = data.sales[SERIES_CATS].reset_index(drop=True)
+    store_dept = (meta["store_id"].astype(str) + "|" + meta["dept_id"].astype(str)).to_numpy()
+    feats["moy_28j_magasin_rayon"] = group_mean_feature(V, store_dept, 28, cfg.gap)
+    feats["moy_28j_produit_tous_magasins"] = group_mean_feature(V, meta["item_id"].astype(str).to_numpy(), 28, cfg.gap)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", RuntimeWarning)
         feats.update(build_price_features(P))
     feats["anciennete_j"] = (np.arange(V.shape[1])[None, :] - first_day[:, None]).astype(np.float32)
 
-    meta = data.sales[SERIES_CATS].reset_index(drop=True)
     series_codes = {c: meta[c].astype("category").cat.codes.to_numpy(np.int32) + 1 for c in SERIES_CATS}
 
     cal = data.calendar.set_index("d").loc[d_cols].iloc[offset:]
@@ -182,7 +185,7 @@ def run_global_model(data: M5Data, cfg: GlobalModelConfig, out_dir: str | Path, 
     params = {
         "objective": "tweedie",
         "tweedie_variance_power": 1.1,
-        "metric": "l1",
+        "metric": "tweedie",  # early stopping sur la déviance (la L1 pousse vers 0 sur les séries intermittentes)
         "learning_rate": cfg.learning_rate,
         "num_leaves": cfg.num_leaves,
         "min_data_in_leaf": cfg.min_data_in_leaf,
@@ -268,10 +271,14 @@ def _plots(prep, hold_days, y_true, preds, imp, out_dir: Path) -> None:
     ax.plot(dates, preds["SeasonalNaive_7"].sum(axis=0), color=MUTED, lw=2, ls=":", label="SeasonalNaive 7")
     ax.plot(dates, preds["Moyenne_28j"].sum(axis=0), color=BLUE, lw=2, ls="-.", label="Moyenne 28 j")
     ax.plot(dates, preds["LightGBM"].sum(axis=0), color=RED, lw=2, ls="--", label="LightGBM")
-    ax.set_title("Holdout 28 jours : ventes totales, toutes séries")
+    ax.set_title("Holdout 28 jours : ventes totales, toutes séries", pad=28)
     ax.set_ylabel("unités vendues")
-    ax.legend(frameon=False, ncol=4, loc="upper left", bbox_to_anchor=(0, -0.12))
-    fig.autofmt_xdate()
+    ax.legend(frameon=False, ncol=4, loc="lower center", bbox_to_anchor=(0.5, 1.0))
+    import matplotlib.dates as mdates
+
+    ax.xaxis.set_major_locator(mdates.WeekdayLocator(byweekday=mdates.MO))
+    ax.xaxis.set_major_formatter(mdates.DateFormatter("%d/%m/%Y"))
+    ax.grid(axis="x", visible=False)
     fig.savefig(out_dir / "holdout_total.png", bbox_inches="tight")
     plt.close(fig)
 

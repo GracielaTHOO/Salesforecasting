@@ -61,9 +61,25 @@ def build_sales_features(V: np.ndarray, gap: int) -> dict[str, np.ndarray]:
     }
     for w in (7, 28, 56):
         feats[f"moy_{w}j"] = shift(trailing_mean(V, w), gap)
+    # même jour de la semaine sur 4 semaines : lags multiples de 7, tous >= gap
+    first = int(np.ceil(gap / 7) * 7)
+    feats["moy_meme_jour_4sem"] = np.mean([shift(V, first + 7 * k) for k in range(4)], axis=0)
     feats["ecart_type_28j"] = shift(trailing_std(V, 28), gap)
     feats["part_zeros_56j"] = shift(trailing_mean(zeros, 56), gap)
     return feats
+
+
+def group_mean_feature(V: np.ndarray, groups: np.ndarray, window: int, gap: int) -> np.ndarray:
+    """Moyenne mobile du groupe (ex. magasin x rayon), ramenée à une série, décalée de gap.
+
+    Donne au modèle un signal moins bruité que la série produit seule.
+    """
+    codes, inv = np.unique(groups, return_inverse=True)
+    sums = np.zeros((len(codes), V.shape[1]), dtype=np.float64)
+    np.add.at(sums, inv, V.astype(np.float64))
+    sizes = np.bincount(inv, minlength=len(codes))[:, None]
+    g = shift(trailing_mean(sums / sizes, window), gap)
+    return g[inv]
 
 
 def build_price_features(P: np.ndarray) -> dict[str, np.ndarray]:
