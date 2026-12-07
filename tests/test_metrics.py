@@ -32,3 +32,13 @@ def test_bootstrap_modeles_identiques_gain_nul():
     y = np.arange(1, 41, dtype=float).reshape(10, 4)
     res = paired_bootstrap_wape(y, y + 1, y + 1, n_boot=50)
     assert res["gain"] == 0.0 and res["ic95_bas"] == 0.0 and res["ic95_haut"] == 0.0
+
+
+def test_rmse_et_wape_ne_recompensent_pas_la_meme_prevision():
+    from salesforecast.metrics import rmse
+
+    # demande intermittente : 0 les trois quarts du temps, 4 sinon (moyenne = 1)
+    y = np.array([0, 0, 0, 4] * 25, dtype=float)
+    zero, moyenne = np.zeros_like(y), np.ones_like(y)
+    assert wape(y, zero) < wape(y, moyenne)   # le WAPE préfère « tout à zéro »
+    assert rmse(y, moyenne) < rmse(y, zero)   # le RMSE préfère la moyenne

@@ -30,7 +30,7 @@ import pandas as pd
 
 from .data import STATES, M5Data
 from .features import build_price_features, build_sales_features, first_sale_day, group_mean_feature
-from .metrics import bias, paired_bootstrap_wape, wape
+from .metrics import bias, paired_bootstrap_wape, rmse, wape
 
 
 @dataclass
@@ -221,6 +221,7 @@ def run_global_model(data: M5Data, cfg: GlobalModelConfig, out_dir: str | Path, 
         "meilleure_iteration": int(model.best_iteration),
         "wape": {k: wape(y_true, p) for k, p in preds.items()},
         "biais": {k: bias(y_true, p) for k, p in preds.items()},
+        "rmse": {k: rmse(y_true, p) for k, p in preds.items()},
         # niveau magasin x jour (somme des produits) : ce qu'un responsable de magasin regarde
         "wape_magasin_jour": {},
         "wape_par_categorie": {},
@@ -250,7 +251,8 @@ def run_global_model(data: M5Data, cfg: GlobalModelConfig, out_dir: str | Path, 
         f"(meilleure itération : {res['meilleure_iteration']})")
     for k in preds:
         log(f"  WAPE {k:<16} produit x magasin x jour = {res['wape'][k]:.1%} | "
-            f"magasin x jour = {res['wape_magasin_jour'][k]:.1%} | biais = {res['biais'][k]:+.1%}")
+            f"magasin x jour = {res['wape_magasin_jour'][k]:.1%} | biais = {res['biais'][k]:+.1%} | "
+            f"RMSE = {res['rmse'][k]:.3f}")
     for b, g in res["gain_vs_baselines"].items():
         log(f"  Gain LightGBM vs {b} : {g['gain']:.1%} (IC 95 % : {g['ic95_bas']:.1%} ; {g['ic95_haut']:.1%})")
     return res

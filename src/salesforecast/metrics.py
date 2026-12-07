@@ -28,6 +28,15 @@ def bias(y_true, y_pred) -> float:
     return float("nan") if denom == 0 else float((y_pred - y_true).sum() / denom)
 
 
+def rmse(y_true, y_pred) -> float:
+    """Racine de l'erreur quadratique moyenne. Contrairement au WAPE (minimisé par
+    la médiane, souvent 0 pour une demande intermittente), le RMSE récompense une
+    prévision de la moyenne, ce qu'il faut pour dimensionner un stock."""
+    y_true = np.asarray(y_true, dtype=float)
+    y_pred = np.asarray(y_pred, dtype=float)
+    return float(np.sqrt(np.mean((y_true - y_pred) ** 2)))
+
+
 def paired_bootstrap_wape(
     y_true: np.ndarray,
     pred_model: np.ndarray,
