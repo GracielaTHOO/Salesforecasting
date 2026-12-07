@@ -38,6 +38,21 @@ class M5Data:
         return [c for c in self.sales.columns if c.startswith("d_")]
 
 
+def normalize_calendar(calendar: pd.DataFrame) -> pd.DataFrame:
+    """Ajoute la colonne `d` (d_1, d_2...) si elle manque.
+
+    Le miroir public Nixtla de calendar.csv n'a pas cette colonne ; les jours
+    sont numérotés à partir du 2011-01-29, comme dans le fichier Kaggle.
+    """
+    calendar = calendar.sort_values("date").reset_index(drop=True)
+    if "d" not in calendar.columns:
+        start = pd.Timestamp(M5_START)
+        if pd.Timestamp(calendar["date"].iloc[0]) != start:
+            raise ValueError(f"calendar.csv doit commencer le {M5_START}")
+        calendar.insert(6, "d", [f"d_{i + 1}" for i in range(len(calendar))])
+    return calendar
+
+
 def load_m5(data_dir: str | Path) -> M5Data:
     """Charge les trois fichiers M5 avec des types compacts."""
     data_dir = Path(data_dir)
@@ -53,7 +68,7 @@ def load_m5(data_dir: str | Path) -> M5Data:
             "`bash scripts/download_m5.sh` pour les vraies données."
         )
 
-    calendar = pd.read_csv(data_dir / "calendar.csv", parse_dates=["date"])
+    calendar = normalize_calendar(pd.read_csv(data_dir / "calendar.csv", parse_dates=["date"]))
     sales = pd.read_csv(
         data_dir / "sales_train_evaluation.csv",
         dtype={c: "category" for c in ID_COLS},

@@ -34,7 +34,9 @@ jobs:
           cache: pip
       - run: pip install -e .
       - name: Téléchargement M5
-        run: bash scripts/download_m5.sh data/m5
+        run: |
+          bash scripts/download_m5.sh data/m5
+          head -n 2 data/m5/calendar.csv data/m5/sell_prices.csv; head -c 300 data/m5/sales_train_evaluation.csv; echo
       - name: Exploration
         run: python -m salesforecast eda --data-dir data/m5 --out results/m5
       - name: Backtest par magasin + modèle global (sans fuite)

@@ -12,6 +12,8 @@ import matplotlib
 import numpy as np
 import pandas as pd
 
+from .data import normalize_calendar
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
@@ -76,7 +78,7 @@ def savefig(fig, name):
 def load_data():
     log("## 1. Chargement des donnees\n")
 
-    calendar = pd.read_csv(os.path.join(DATA_DIR, "calendar.csv"), parse_dates=["date"])
+    calendar = normalize_calendar(pd.read_csv(os.path.join(DATA_DIR, "calendar.csv"), parse_dates=["date"]))
     for c in ["weekday", "event_name_1", "event_type_1", "event_name_2", "event_type_2"]:
         calendar[c] = calendar[c].astype("category")
     for c in ["wday", "month", "year", "snap_CA", "snap_TX", "snap_WI"]:

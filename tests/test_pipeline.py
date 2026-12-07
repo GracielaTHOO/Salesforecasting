@@ -80,3 +80,13 @@ def test_cli_bout_en_bout(synth_dir, tmp_path):
     assert all(0 <= v < 2 for v in gm["wape"].values())
     for f in ("holdout_total.png", "importance_features.png"):
         assert (out / "global" / f).stat().st_size > 0
+
+
+def test_calendrier_sans_colonne_d_miroir_nixtla(synth_dir, tmp_path):
+    import pandas as pd
+
+    from salesforecast.data import normalize_calendar
+
+    cal = pd.read_csv(synth_dir / "calendar.csv", parse_dates=["date"])
+    fixed = normalize_calendar(cal.drop(columns="d"))
+    assert list(fixed["d"]) == list(cal["d"])
