@@ -18,128 +18,131 @@
   ],
   "n_series": 30490,
   "n_lignes_train": 11054312,
-  "meilleure_iteration": 100,
+  "meilleure_iteration": 140,
   "wape": {
-    "LightGBM": 0.685428971145964,
+    "LightGBM": 0.6849036561871471,
     "SeasonalNaive_7": 0.8621813918900049,
     "Moyenne_28j": 0.7386434646339953
   },
   "biais": {
-    "LightGBM": -0.002736416287978084,
+    "LightGBM": 0.00908504098769986,
     "SeasonalNaive_7": -0.07359201925044083,
     "Moyenne_28j": -0.03908053815503619
   },
   "wape_magasin_jour": {
-    "LightGBM": 0.05684721659093724,
+    "LightGBM": 0.05324159893473249,
     "SeasonalNaive_7": 0.09726700894002423,
     "Moyenne_28j": 0.13783177157776513
   },
   "wape_par_categorie": {
     "FOODS": {
-      "LightGBM": 0.6095031273820245,
+      "LightGBM": 0.6098746711405448,
       "SeasonalNaive_7": 0.7866563842361691,
       "Moyenne_28j": 0.6742333137019907
     },
     "HOBBIES": {
-      "LightGBM": 1.0125905355868754,
+      "LightGBM": 1.0091221681720086,
       "SeasonalNaive_7": 1.186455600055241,
       "Moyenne_28j": 1.0121308224988654
     },
     "HOUSEHOLD": {
-      "LightGBM": 0.7747089217969003,
+      "LightGBM": 0.77275232522588,
       "SeasonalNaive_7": 0.9514642579916731,
       "Moyenne_28j": 0.8160392955432121
     }
   },
   "wape_par_magasin": {
     "CA_1": {
-      "LightGBM": 0.6871384913671883,
+      "LightGBM": 0.6861818060145076,
       "SeasonalNaive_7": 0.8680165930524054,
       "Moyenne_28j": 0.7478075598151401
     },
     "CA_2": {
-      "LightGBM": 0.6928336807916473,
+      "LightGBM": 0.6916164182254934,
       "SeasonalNaive_7": 0.8756996689738188,
       "Moyenne_28j": 0.7515987059885646
     },
     "CA_3": {
-      "LightGBM": 0.6182976566971807,
+      "LightGBM": 0.618810572406947,
       "SeasonalNaive_7": 0.8031135948905109,
       "Moyenne_28j": 0.6785449524244003
     },
     "CA_4": {
-      "LightGBM": 0.8566332443901532,
+      "LightGBM": 0.8541498210731491,
       "SeasonalNaive_7": 1.0454487813538258,
       "Moyenne_28j": 0.8682514320496515
     },
     "TX_1": {
-      "LightGBM": 0.7268192582224722,
+      "LightGBM": 0.7267977460505297,
       "SeasonalNaive_7": 0.8910705314207791,
       "Moyenne_28j": 0.7692579795142057
     },
     "TX_2": {
-      "LightGBM": 0.6881864656165269,
+      "LightGBM": 0.688067927595561,
       "SeasonalNaive_7": 0.8545176907459786,
       "Moyenne_28j": 0.7321859282157048
     },
     "TX_3": {
-      "LightGBM": 0.6868142692711022,
+      "LightGBM": 0.6872628925092916,
       "SeasonalNaive_7": 0.8622759626104107,
       "Moyenne_28j": 0.7300795080059295
     },
     "WI_1": {
-      "LightGBM": 0.7129036636909053,
+      "LightGBM": 0.7117541596671768,
       "SeasonalNaive_7": 0.8949165806979474,
       "Moyenne_28j": 0.7603518195724094
     },
     "WI_2": {
-      "LightGBM": 0.6209608394060802,
+      "LightGBM": 0.6211766233978181,
       "SeasonalNaive_7": 0.7980724268717203,
       "Moyenne_28j": 0.6969866361362439
     },
     "WI_3": {
-      "LightGBM": 0.6800178452491281,
+      "LightGBM": 0.6783478797619436,
       "SeasonalNaive_7": 0.841028098453496,
       "Moyenne_28j": 0.7394990198213897
     }
   },
   "gain_vs_baselines": {
     "SeasonalNaive_7": {
-      "gain": 0.20500607227973033,
-      "ic95_bas": 0.20135610363936887,
-      "ic95_haut": 0.209056289414012,
+      "gain": 0.20561535817218668,
+      "ic95_bas": 0.20202658264356343,
+      "ic95_haut": 0.2095477077856121,
       "n_boot": 1000
     },
     "Moyenne_28j": {
-      "gain": 0.07204354473561825,
-      "ic95_bas": 0.06717456795213796,
-      "ic95_haut": 0.07673061014656725,
+      "gain": 0.07275473353504425,
+      "ic95_bas": 0.06789039845228616,
+      "ic95_haut": 0.07739787021209349,
       "n_boot": 1000
     }
   },
   "importance_features": {
-    "moy_7j": 0.3804,
-    "moy_28j": 0.3462,
-    "moy_56j": 0.1323,
-    "ecart_type_28j": 0.0662,
-    "lag_1": 0.0269,
-    "item_id": 0.02,
-    "jour_semaine": 0.0081,
-    "part_zeros_56j": 0.0057,
-    "lag_364": 0.0028,
-    "dept_id": 0.0016,
-    "variation_prix_7j": 0.0014,
-    "mois": 0.0014,
-    "store_id": 0.0013,
-    "jour_du_mois": 0.0013,
+    "moy_7j": 0.5343,
+    "moy_28j": 0.311,
+    "moy_56j": 0.0588,
+    "ecart_type_28j": 0.0236,
+    "item_id": 0.0233,
+    "lag_1": 0.012,
+    "jour_semaine": 0.0078,
+    "moy_28j_produit_tous_magasins": 0.0059,
+    "moy_meme_jour_4sem": 0.0056,
+    "part_zeros_56j": 0.0037,
+    "lag_364": 0.0024,
+    "store_id": 0.0016,
+    "jour_du_mois": 0.0016,
+    "mois": 0.0016,
+    "variation_prix_7j": 0.0015,
+    "dept_id": 0.0011,
     "evenement": 0.001,
     "snap": 0.0009,
-    "lag_8": 0.0008,
-    "prix": 0.0007,
     "cat_id": 0.0006,
-    "prix_relatif": 0.0001,
+    "moy_28j_magasin_rayon": 0.0005,
+    "lag_8": 0.0005,
+    "prix": 0.0003,
+    "prix_relatif": 0.0002,
+    "anciennete_j": 0.0002,
     "state_id": 0.0001,
-    "anciennete_j": 0.0001,
     "lag_15": 0.0001
   }
 }

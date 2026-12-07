@@ -5,7 +5,9 @@
       "annee_partielle": false,
       "n_jours": 365,
       "wape_moyen_baseline": 0.2673115704604845,
+      "wape_moyen_baseline_364": 0.12404734672716917,
       "wape_moyen_mstl": 0.11492526174682487,
+      "magasins_gagnes_vs_baseline_364": 8,
       "biais_moyen_mstl": 0.004312732523340049,
       "magasins_gagnes_par_mstl": 10,
       "n_magasins": 10
@@ -14,7 +16,9 @@
       "annee_partielle": false,
       "n_jours": 365,
       "wape_moyen_baseline": 0.31999995551788557,
+      "wape_moyen_baseline_364": 0.1272982914521291,
       "wape_moyen_mstl": 0.1286523404574254,
+      "magasins_gagnes_vs_baseline_364": 5,
       "biais_moyen_mstl": -0.08392513015240353,
       "magasins_gagnes_par_mstl": 10,
       "n_magasins": 10
@@ -23,7 +27,9 @@
       "annee_partielle": true,
       "n_jours": 143,
       "wape_moyen_baseline": 0.334787572803177,
+      "wape_moyen_baseline_364": 0.15753249834006558,
       "wape_moyen_mstl": 0.11220507247054914,
+      "magasins_gagnes_vs_baseline_364": 6,
       "biais_moyen_mstl": -0.05855215618432872,
       "magasins_gagnes_par_mstl": 10,
       "n_magasins": 10
@@ -31,7 +37,9 @@
   },
   "global": {
     "wape_moyen_baseline": 0.3073663662605158,
+    "wape_moyen_baseline_364": 0.13629271217312128,
     "wape_moyen_mstl": 0.1185942248915998,
+    "folds_gagnes_vs_baseline_364": 19,
     "folds_gagnes_par_mstl": 30,
     "n_folds": 30
   }
