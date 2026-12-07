@@ -29,6 +29,11 @@
     "SeasonalNaive_7": -0.07359201925044083,
     "Moyenne_28j": -0.03908053815503619
   },
+  "rmse": {
+    "LightGBM": 2.240293507985216,
+    "SeasonalNaive_7": 2.6768948977123297,
+    "Moyenne_28j": 2.242952959753161
+  },
   "wape_magasin_jour": {
     "LightGBM": 0.06757296468888944,
     "SeasonalNaive_7": 0.09726700894002423,
