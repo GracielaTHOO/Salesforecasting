@@ -2,27 +2,25 @@
 
 Charge calendar / sales / prices, calcule les statistiques cles de la
 hierarchie, de la saisonnalite, de l'intermittence de la demande et des prix,
-puis sauvegarde les visualisations dans Code/eda_output/ ainsi qu'un rapport
+puis sauvegarde les visualisations dans le dossier de sortie ainsi qu'un rapport
 de synthese (EDA_summary.md).
 """
 import os
 import textwrap
 
+import matplotlib
 import numpy as np
 import pandas as pd
-import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import matplotlib.ticker as mticker
 
 # ---------------------------------------------------------------------------
 # Paths
 # ---------------------------------------------------------------------------
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-DATA_DIR = os.path.join(BASE_DIR, "..", "Data", "M5 Forecast")
-OUT_DIR = os.path.join(BASE_DIR, "eda_output")
-os.makedirs(OUT_DIR, exist_ok=True)
+# Fixés par run_eda() ; valeurs par défaut pour un lancement direct.
+DATA_DIR = os.path.join("data", "m5")
+OUT_DIR = os.path.join("results", "m5", "eda")
 
 # ---------------------------------------------------------------------------
 # Palette (fixed categorical order - see dataviz skill reference)
@@ -69,7 +67,7 @@ def savefig(fig, name):
     path = os.path.join(OUT_DIR, name)
     fig.savefig(path, bbox_inches="tight")
     plt.close(fig)
-    log(f"  -> figure sauvegardee : eda_output/{name}")
+    log(f"  -> figure sauvegardee : {name}")
 
 
 # ---------------------------------------------------------------------------
@@ -401,7 +399,20 @@ def price_analysis(sales, prices):
 # ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
+def run_eda(data_dir, out_dir):
+    """Lance l'exploration complète ; écrit les figures et EDA_summary.md dans out_dir."""
+    global DATA_DIR, OUT_DIR
+    DATA_DIR, OUT_DIR = str(data_dir), str(out_dir)
+    os.makedirs(OUT_DIR, exist_ok=True)
+    REPORT_LINES.clear()
+    _run()
+
+
 def main():
+    run_eda(DATA_DIR, OUT_DIR)
+
+
+def _run():
     calendar, sales, d_cols, prices = load_data()
     explore_hierarchy(sales)
     ts, cal_idx = total_series_and_seasonality(calendar, sales, d_cols)

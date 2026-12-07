@@ -19,7 +19,7 @@ Classification de Syntetos-Boylan, basée sur deux mesures :
 | **ADI < 1.32** (ventes fréquentes) | **Smooth** — lisse, facile | **Erratic** — erratique |
 | **ADI ≥ 1.32** (ventes rares) | **Intermittent** — creux réguliers | **Lumpy** — rare ET irrégulier, le pire cas |
 
-C'est exactement ce qu'on a calculé dans `eda_m5.py` (§5) : 95% des séries M5
+C'est exactement ce qu'on a calculé dans `src/salesforecast/eda.py` (§5) : 95% des séries M5
 au niveau produit×magasin sont "Lumpy". Ce seul critère élimine d'office toute
 une famille de modèles (voir §3).
 
@@ -43,7 +43,7 @@ une famille de modèles (voir §3).
 - Longueur : nombre de cycles saisonniers complets disponibles. Règle
   empirique : **il faut au moins 2 cycles complets** pour qu'un modèle
   détecte fiablement une saisonnalité (ex. `AutoETS(season_length=12)` a
-  besoin d'environ 24 mois — cf. contrainte notée dans `archive/README.md`
+  besoin d'environ 24 mois — cf. contrainte notée dans `archive/medicam/README.md`
   pour Medic'AM).
 
 ### 1.5 Nombre de séries et structure hiérarchique
@@ -107,7 +107,7 @@ sophistication.
 | **ADIDA / agrégation temporelle** | agrège en périodes plus larges (ex. jour → semaine) pour réduire l'intermittence, prévoit, puis désagrège | simple et robuste, bonne première étape avant Croston/TSB |
 
 Disponibles dans `statsforecast.models` (`CrostonClassic`, `CrostonSBA`, `TSB`, `ADIDA`, `IMAPA`).
-C'est la piste prioritaire identifiée dans `eda_m5.py` pour les séries M5 au
+C'est la piste prioritaire identifiée dans `src/salesforecast/eda.py` pour les séries M5 au
 niveau produit×magasin (contrairement au niveau magasin agrégé, où MSTL
 fonctionne déjà très bien — l'agrégation "lisse" l'intermittence).
 
@@ -130,7 +130,7 @@ total), les prévisions des niveaux ne s'additionnent pas naturellement.
 Solutions :
 - **Bottom-up** : prévoir le niveau le plus fin, sommer vers le haut (simple, propage le bruit du bas)
 - **Top-down** : prévoir le total, redescendre au prorata (stable en haut, imprécis en bas si les proportions bougent)
-- **MinT / réconciliation optimale** (`statsforecast.reconciliation`) : ajuste tous les niveaux simultanément pour qu'ils soient cohérents et statistiquement optimaux — **piste notée dans `archive/README.md` pour Medic'AM**, directement applicable à la hiérarchie M5 (item → dept → cat, et store → state → total)
+- **MinT / réconciliation optimale** (`statsforecast.reconciliation`) : ajuste tous les niveaux simultanément pour qu'ils soient cohérents et statistiquement optimaux — **piste notée dans `archive/medicam/README.md` pour Medic'AM**, directement applicable à la hiérarchie M5 (item → dept → cat, et store → state → total)
 
 ## 4. Arbre de décision pratique
 
@@ -167,7 +167,7 @@ fuite de données garantie sur une série temporelle) :
 3. Comparer au réel avec une métrique adaptée au métier :
    - **WAPE** (Weighted Absolute Percentage Error) — utilisé dans ce projet, robuste aux séries à faible volume
    - éviter le MAPE classique si des périodes à zéro existent (division par zéro)
-4. Répéter en avançant `T` (plusieurs folds : voir `backtest_annual_stores.py`,
+4. Répéter en avançant `T` (plusieurs folds : voir `src/salesforecast/backtest.py`,
    qui refait l'exercice pour 2014/2015/2016).
 5. Garder le modèle qui bat la baseline **de façon stable sur tous les folds**,
    pas seulement en moyenne — un modèle qui gagne large sur 2 folds et perd
