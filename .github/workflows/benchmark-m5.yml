@@ -1,0 +1,66 @@
+name: Benchmark M5 (vraies données)
+
+# Lancé à la main (onglet Actions > « Benchmark M5 » > Run workflow).
+# Télécharge le jeu M5, relance toutes les évaluations et commite les
+# résultats (JSON, CSV, figures) dans results/m5/ sur la branche choisie.
+
+on:
+  # relance automatique quand le code des modèles ou le benchmark change
+  # (hors main : sur main, lancer à la main)
+  push:
+    branches-ignore: [main]
+    paths:
+      - ".github/workflows/benchmark-m5.yml"
+      - "src/salesforecast/**"
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: "Commiter les résultats dans results/m5/"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: benchmark-m5-${{ github.ref }}
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e .
+      - name: Téléchargement M5
+        run: |
+          bash scripts/download_m5.sh data/m5
+          head -n 2 data/m5/calendar.csv data/m5/sell_prices.csv; head -c 300 data/m5/sales_train_evaluation.csv; echo
+      - name: Exploration
+        run: python -m salesforecast eda --data-dir data/m5 --out results/m5
+      - name: Backtest par magasin + modèle global (sans fuite)
+        run: python -m salesforecast all --data-dir data/m5 --out results/m5
+      - name: Variante avec fuite (gap = 1, pour comparaison avec la v0)
+        run: python -m salesforecast global --data-dir data/m5 --out results/m5 --gap 1
+      - name: Environnement
+        run: |
+          { echo "date_utc: $(date -u +%Y-%m-%dT%H:%MZ)"; echo "commit: ${GITHUB_SHA}"; echo "runner: $(nproc) CPU, $(free -g | awk '/Mem/{print $2}') Go RAM"; python --version; pip freeze | grep -iE '^(numpy|pandas|lightgbm|statsforecast)=='; } > results/m5/environnement.txt
+          cat results/m5/environnement.txt
+          cat results/m5/global/metrics.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resultats-m5
+          path: results/m5
+          retention-days: 30
+      - name: Commit des résultats
+        if: github.event_name == 'push' || inputs.commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add results/m5
+          git commit -m "Résultats du benchmark M5 (run ${GITHUB_RUN_ID})" || echo "Rien à commiter"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

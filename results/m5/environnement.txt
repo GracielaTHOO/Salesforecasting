@@ -1,0 +1,8 @@
+date_utc: 2026-12-07T12:25Z
+commit: ed211a73b2e20cc5d2bbabaa59bf54bd1b4af15a
+runner: 2 CPU, 7 Go RAM
+Python 3.12.16
+lightgbm==4.7.0
+numpy==2.5.5
+pandas==2.3.3
+statsforecast==2.1.1

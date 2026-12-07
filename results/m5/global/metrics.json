@@ -1,0 +1,153 @@
+{
+  "config": {
+    "horizon": 28,
+    "gap": 28,
+    "train_days": 364,
+    "eval_days": 28,
+    "learning_rate": 0.05,
+    "num_leaves": 127,
+    "min_data_in_leaf": 100,
+    "max_rounds": 2000,
+    "early_stopping": 50,
+    "seed": 0,
+    "n_boot": 1000
+  },
+  "periode_holdout": [
+    "2016-04-25",
+    "2016-05-22"
+  ],
+  "n_series": 30490,
+  "n_lignes_train": 11054312,
+  "meilleure_iteration": 143,
+  "wape": {
+    "LightGBM": 0.7361726649683238,
+    "SeasonalNaive_7": 0.8621813918900049,
+    "Moyenne_28j": 0.7386434646339953
+  },
+  "biais": {
+    "LightGBM": -0.043730841097070164,
+    "SeasonalNaive_7": -0.07359201925044083,
+    "Moyenne_28j": -0.03908053815503619
+  },
+  "rmse": {
+    "LightGBM": 2.240293507985216,
+    "SeasonalNaive_7": 2.6768948977123297,
+    "Moyenne_28j": 2.242952959753161
+  },
+  "wape_magasin_jour": {
+    "LightGBM": 0.06757296468888944,
+    "SeasonalNaive_7": 0.09726700894002423,
+    "Moyenne_28j": 0.13783177157776513
+  },
+  "wape_par_categorie": {
+    "FOODS": {
+      "LightGBM": 0.6700612972560194,
+      "SeasonalNaive_7": 0.7866563842361691,
+      "Moyenne_28j": 0.6742333137019907
+    },
+    "HOBBIES": {
+      "LightGBM": 1.0126874599967055,
+      "SeasonalNaive_7": 1.186455600055241,
+      "Moyenne_28j": 1.0121308224988654
+    },
+    "HOUSEHOLD": {
+      "LightGBM": 0.8173279193303052,
+      "SeasonalNaive_7": 0.9514642579916731,
+      "Moyenne_28j": 0.8160392955432121
+    }
+  },
+  "wape_par_magasin": {
+    "CA_1": {
+      "LightGBM": 0.7406972077352935,
+      "SeasonalNaive_7": 0.8680165930524054,
+      "Moyenne_28j": 0.7478075598151401
+    },
+    "CA_2": {
+      "LightGBM": 0.7271998042515079,
+      "SeasonalNaive_7": 0.8756996689738188,
+      "Moyenne_28j": 0.7515987059885646
+    },
+    "CA_3": {
+      "LightGBM": 0.6775514530395993,
+      "SeasonalNaive_7": 0.8031135948905109,
+      "Moyenne_28j": 0.6785449524244003
+    },
+    "CA_4": {
+      "LightGBM": 0.8803792501873844,
+      "SeasonalNaive_7": 1.0454487813538258,
+      "Moyenne_28j": 0.8682514320496515
+    },
+    "TX_1": {
+      "LightGBM": 0.7801980307296728,
+      "SeasonalNaive_7": 0.8910705314207791,
+      "Moyenne_28j": 0.7692579795142057
+    },
+    "TX_2": {
+      "LightGBM": 0.7407544692536857,
+      "SeasonalNaive_7": 0.8545176907459786,
+      "Moyenne_28j": 0.7321859282157048
+    },
+    "TX_3": {
+      "LightGBM": 0.751619485446198,
+      "SeasonalNaive_7": 0.8622759626104107,
+      "Moyenne_28j": 0.7300795080059295
+    },
+    "WI_1": {
+      "LightGBM": 0.7470702881373377,
+      "SeasonalNaive_7": 0.8949165806979474,
+      "Moyenne_28j": 0.7603518195724094
+    },
+    "WI_2": {
+      "LightGBM": 0.6857985133382342,
+      "SeasonalNaive_7": 0.7980724268717203,
+      "Moyenne_28j": 0.6969866361362439
+    },
+    "WI_3": {
+      "LightGBM": 0.7309630697290642,
+      "SeasonalNaive_7": 0.841028098453496,
+      "Moyenne_28j": 0.7394990198213897
+    }
+  },
+  "gain_vs_baselines": {
+    "SeasonalNaive_7": {
+      "gain": 0.14615106299783953,
+      "ic95_bas": 0.14102812358702427,
+      "ic95_haut": 0.15120702768618452,
+      "n_boot": 1000
+    },
+    "Moyenne_28j": {
+      "gain": 0.0033450504661214353,
+      "ic95_bas": -0.00043291845065697166,
+      "ic95_haut": 0.0072370425547216895,
+      "n_boot": 1000
+    }
+  },
+  "importance_features": {
+    "moy_56j": 0.6048,
+    "moy_28j": 0.1563,
+    "item_id": 0.0817,
+    "moy_7j": 0.0579,
+    "ecart_type_28j": 0.0187,
+    "moy_meme_jour_4sem": 0.0153,
+    "lag_364": 0.0123,
+    "moy_28j_produit_tous_magasins": 0.0089,
+    "jour_semaine": 0.0071,
+    "mois": 0.0064,
+    "dept_id": 0.0053,
+    "part_zeros_56j": 0.0048,
+    "store_id": 0.0032,
+    "prix_relatif": 0.0031,
+    "prix": 0.0027,
+    "moy_28j_magasin_rayon": 0.0024,
+    "lag_28": 0.0023,
+    "jour_du_mois": 0.0017,
+    "evenement": 0.0013,
+    "anciennete_j": 0.0013,
+    "snap": 0.0009,
+    "cat_id": 0.0008,
+    "variation_prix_7j": 0.0003,
+    "state_id": 0.0002,
+    "lag_35": 0.0001,
+    "lag_42": 0.0
+  }
+}

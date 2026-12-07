@@ -1,24 +1,27 @@
 # Python
 __pycache__/
 *.pyc
-*.pyo
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
 .ipynb_checkpoints/
 
-# Virtual environment
+# Environnement virtuel
 .venv/
 
 # IDE
 .idea/
 *.iml
+.vscode/
 
 # Claude Code
 .claude/
 
-# Data (too large for git — see README for how to obtain it)
+# Données (trop volumineuses pour git : voir README)
+data/
 Data/
 
-# Generated outputs (reproducible from scripts, not source)
-Code/eda_output/
-Code/archive/resultats_medicam/
-Code/archive/resultats_holdout_2024/
-Code/archive/resultats_sample_sales/
+# Sorties locales (les résultats de référence sont dans results/m5/, produits par la CI)
+results/*
+!results/m5/
+archive/medicam/resultats_*/
